@@ -26,10 +26,10 @@ logcat -s WATCHDOG | while IFS= read -r line; do
                 b2="$val"
                 idx=3
                 case "$b2" in
-                    7|6|8)
+                    7|6|8|14|13)
                         if ! dumpsys window windows | grep -q "mCurrentFocus.*com.rigol.scope"; then
                             case "$b2" in
-                                7)
+                                7|14)
                                     am start -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null 2>&1
                                     printf '\xfa\x01\x00\x0b\xaf\xfa\x02\x00\x16\xaf\xfa\x03\x00\x1d\xaf' > /dev/ttyS0
                                     ;;
@@ -38,6 +38,9 @@ logcat -s WATCHDOG | while IFS= read -r line; do
                                     ;;
                                 8)
                                     input keyevent 4
+                                    ;;
+                                13)
+                                    input keyevent 26
                                     ;;
                             esac
                         fi
