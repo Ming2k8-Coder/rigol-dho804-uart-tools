@@ -1,0 +1,12 @@
+backup/
+dho804_backup/
+apks/
+logs/
+__pycache__/
+*.bin
+*.enc
+*.exe
+*.smali
+*.img
+*.img.gz
+*.apk
